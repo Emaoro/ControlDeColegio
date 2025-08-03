@@ -1,0 +1,33 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class Persona{
+String nombre
+int edad
+String direccion
+void mostrarDatos ()
+}
+
+class Cursos{
+String nombreDelCurso
+String codigo
+Profesor(Profesor)
+List<Estudiantes> listaDeEstudiantes
+}
+
+class Estudiantes{
+int numeroDeCarnet
+String grado
+}
+
+class Profesor{
+String especialidad
+double salario
+}
+
+Persona <|-- Estudiantes
+Persona <|-- Profesor
+Cursos o-- Profesor: agregacion
+Cursos --> Estudiantes: asociacion
+
+@enduml
